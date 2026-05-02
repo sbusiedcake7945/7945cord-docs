@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7945cord Documentation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <style>
+        :root {
+            --bg-main: #0a0a0c; --bg-sidebar: #0f0f12; --bg-card: #16161a; --bg-hover: rgba(255, 255, 255, 0.03);
+            --brand: #6366f2; --brand-glow: rgba(99, 102, 242, 0.2); --text-primary: #ffffff;
+            --text-secondary: #a1a1aa; --text-muted: #52525b; --border: rgba(255, 255, 255, 0.08);
+            --sidebar-width: 320px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--bg-main); color: var(--text-secondary); font-family: 'Inter', system-ui, sans-serif; height: 100vh; overflow: hidden; display: flex; }
+        
+        /* --- Sidebar --- */
+        .sidebar { width: var(--sidebar-width); background: var(--bg-sidebar); border-right: 1px solid var(--border); display: flex; flex-direction: column; padding: 24px 16px; flex-shrink: 0; z-index: 10; }
+        .logo { font-size: 22px; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 10px; margin-bottom: 24px; padding: 0 8px; }
+        .logo::before { content: ''; width: 12px; height: 12px; background: var(--brand); border-radius: 4px; box-shadow: 0 0 15px var(--brand); }
+        #search-input { width: 100%; background: var(--bg-card); border: 1px solid var(--border); padding: 12px 16px; border-radius: 10px; color: #fff; font-size: 14px; margin-bottom: 16px; outline: none; }
+        #search-input:focus { border-color: var(--brand); }
+        .sidebar-menu { flex: 1; overflow-y: auto; padding-right: 8px; }
+        .sidebar-menu::-webkit-scrollbar { width: 4px; }
+        .sidebar-menu::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+        
+        .menu-group { margin-bottom: 16px; }
+        .group-title { font-size: 11px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; padding: 8px 12px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; border-radius: 8px; transition: 0.2s; user-select: none; }
+        .group-title:hover { background: var(--bg-hover); color: var(--text-secondary); }
+        .group-title::after { content: '▼'; font-size: 9px; transition: transform 0.2s; }
+        .menu-group.collapsed .group-title::after { transform: rotate(-90deg); }
+        .menu-group.collapsed .group-links { display: none; }
+        
+        .group-links { display: flex; flex-direction: column; gap: 2px; }
+        .sidebar a { display: block; padding: 8px 12px; color: var(--text-secondary); text-decoration: none; border-radius: 8px; font-size: 13.5px; font-weight: 500; transition: all 0.2s; }
+        .sidebar a:hover { background: var(--bg-hover); color: #fff; transform: translateX(4px); }
+        .sidebar a.active { background: var(--brand-glow); color: var(--brand); font-weight: 600; }
+
+        /* --- Content Area --- */
+        .content-area { flex: 1; overflow-y: auto; padding: 60px 8%; background: radial-gradient(circle at top right, #111115, transparent); scroll-behavior: smooth; }
+        .doc-page { max-width: 900px; margin: 0 auto; animation: slideUp 0.3s ease-out; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        
+        h1 { font-size: 40px; font-weight: 800; color: #fff; letter-spacing: -0.04em; margin-bottom: 16px; }
+        h2 { font-size: 24px; font-weight: 700; color: #fff; margin: 48px 0 20px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+        h3 { font-size: 18px; font-weight: 600; color: #fff; margin: 32px 0 16px; }
+        p { font-size: 15px; line-height: 1.7; margin-bottom: 20px; }
+        ul { margin-bottom: 20px; padding-left: 20px; }
+        li { margin-bottom: 8px; line-height: 1.6; font-size: 15px; }
+        
+        pre { background: var(--bg-card); border: 1px solid var(--border); padding: 20px; border-radius: 12px; margin: 20px 0; overflow-x: auto; }
+        code { font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+        :not(pre)>code { background: var(--bg-card); border: 1px solid var(--border); padding: 2px 6px; border-radius: 6px; color: var(--brand); font-size: 13px; }
+        .tag { display: inline-block; padding: 2px 8px; border-radius: 4px; background: var(--brand-glow); color: var(--brand); font-weight: 600; font-size: 0.9em; margin-right: 8px; }
+        
+        table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 24px 0; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+        th { background: #1a1a20; padding: 14px; text-align: left; color: #fff; font-weight: 600; border-bottom: 1px solid var(--border); font-size: 14px; }
+        td { padding: 14px; border-bottom: 1px solid var(--border); font-size: 14px; }
+        tr:last-child td { border-bottom: none; }
+        
+        .info-box { background: #1a1a20; border-left: 4px solid var(--brand); padding: 20px; border-radius: 8px; margin: 24px 0; }
+        .info-box strong { color: #fff; display: block; margin-bottom: 8px; }
+        .placeholder-image { width: 100%; height: 200px; background: #1a1a20; border: 2px dashed var(--border); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-weight: 600; margin: 24px 0; }
+    </style>
+</head>
+<body>
+    <nav class="sidebar">
+        <div class="logo">7945cord</div>
+        <input type="text" id="search-input" placeholder="Search documentation...">
+        <div class="sidebar-menu">
+            
+            <div class="menu-group">
+                <div class="group-title">Getting Started</div>
+                <div class="group-links">
+                    <a href="#welcome" class="active">🚀 Overview</a>
+                    <a href="#installation">📦 Installation</a>
+                    <a href="#events">📡 Event Handling</a>
+                    <a href="#handlers">📁 Modular Handlers</a>
+                    <a href="#database">💾 Database Integration</a>
+                </div>
+            </div>
+
+            <div class="menu-group collapsed">
+                <div class="group-title">Context API</div>
+                <div class="group-links">
+                    <a href="#context-overview">📦 ctx Overview</a>
+                    <a href="#components">🎨 UI Components</a>
+                </div>
+            </div>
+
+            <div class="menu-group collapsed">
+                <div class="group-title">Data Retrieval (%get)</div>
+                <div class="group-links">
+                    <a href="#get-msg">msg</a>
+                    <a href="#get-author">author</a>
+                    <a href="#get-authorid">authorid</a>
+                    <a href="#get-guildid">guildid</a>
+                    <a href="#get-channelid">channelid</a>
+                    <a href="#get-clientid">clientid</a>
+                    <a href="#get-uservar">UserVar</a>
+                    <a href="#get-servervar">ServerVar</a>
+                    <a href="#get-tempvar">tempVar</a>
+                </div>
+            </div>
+
+            <div class="menu-group collapsed">
+                <div class="group-title">Data Storage (%set)</div>
+                <div class="group-links">
+                    <a href="#set-var">var</a>
+                    <a href="#set-uservar">UserVar</a>
+                    <a href="#set-servervar">ServerVar</a>
+                    <a href="#set-tempvar">tempVar</a>
+                </div>
+            </div>
+
+            <div class="menu-group collapsed">
+                <div class="group-title">System Functions (%func)</div>
+                <div class="group-links">
+                    <a href="#func-ping">ping</a>
+                    <a href="#func-uptime">uptime</a>
+                    <a href="#func-ram">ram</a>
+                    <a href="#func-cpu">cpu</a>
+                    <a href="#func-timestamp">timestamp</a>
+                    <a href="#func-date">date</a>
+                    <a href="#func-log">log</a>
+                </div>
+            </div>
+
+            <div class="menu-group collapsed">
+                <div class="group-title">Discord Info (%func)</div>
+                <div class="group-links">
+                    <a href="#func-name">name</a>
+                    <a href="#func-displayname">displayname</a>
+                    <a href="#func-avatar">avatar</a>
+                    <a href="#func-guildowner">guildowner</a>
+                    <a href="#func-ownerid">getclientownerID</a>
+                </div>
+            </div>
+
+            <div class="menu-group collapsed">
+                <div class="group-title">Guards & Exec (%func)</div>
+                <div class="group-links">
+                    <a href="#func-eval">eval</a>
+                    <a href="#func-exec">exec</a>
+                    <a href="#func-onlyforids">onlyforIDs</a>
+                    <a href="#func-onlyperms">onlyperms</a>
+                    <a href="#func-onlyclientperms">onlyclientperms</a>
+                </div>
+            </div>
+
+            <div class="menu-group collapsed">
+                <div class="group-title">Advanced Ecosystem</div>
+                <div class="group-links">
+                    <a href="#dashboard">🌐 User Dashboard API</a>
+                    <a href="#voice">🔊 Voice API</a>
+                </div>
+            </div>
+
+        </div>
+    </nav>
+
+    <main class="content-area">
+        <div id="doc-content">
+            
+            <!-- OVERVIEW -->
+            <div id="page-welcome" class="doc-page">
+                <h1>The 7945cord Framework</h1>
+                <p>Welcome to the ultimate infrastructure for building advanced Discord bots. 7945cord is designed to be highly modular, exceptionally fast, and completely independent of third-party bloated libraries.</p>
+                <div class="info-box">
+                    <strong>⚡ Built for Scale</strong>
+                    Whether you are building a simple moderation bot or a multi-million server public bot with a web dashboard, 7945cord provides the pure API access you need without the overhead.
+                </div>
+            </div>
+
+            <!-- INSTALLATION -->
+            <div id="page-installation" class="doc-page" style="display:none">
+                <h1>Installation & Setup</h1>
+                <p>Initialize your project and install the framework via NPM.</p>
+                <pre><code class="language-bash">npm i 7945cord</code></pre>
+                
+                <h2>Basic Initialization</h2>
+                <pre><code class="language-javascript">const { Client } = require('7945cord');
+
+const bot = new Client({
+    token: "YOUR_BOT_TOKEN",
+    prefix: "!",
+    eval: true // Enables the safeEval system
+});
+
+bot.command({
+    name: "ping",
+    code: "Pong! Framework is active."
+});
+
+bot.start();</code></pre>
+            </div>
+
+            <!-- EVENTS -->
+            <div id="page-events" class="doc-page" style="display:none">
+                <h1>Event Handling</h1>
+                <p>Listen to raw Discord Gateway events directly from the Client instance. 7945cord inherits from Node's <code>EventEmitter</code>.</p>
+                <pre><code class="language-javascript">bot.on('ready', () => {
+    console.log(`Logged in as ${bot.user.username}`);
+});
+
+bot.on('messageCreate', (message) => {
+    // Fired for every new message before command parsing
+    console.log(message.content);
+});
+
+bot.on('interactionCreate', (interaction) => {
+    // Fired for buttons, slash commands, and select menus
+});
+
+bot.on('guildCreate', (guild) => {
+    // Fired when the bot joins a new server
+});</code></pre>
+            </div>
+
+            <!-- HANDLERS -->
+            <div id="page-handlers" class="doc-page" style="display:none">
+                <h1>Modular Handlers</h1>
+                <p>Keep your root file clean by separating commands, custom functions, and default variables into their own directories.</p>
+                
+                <pre><code class="language-javascript">// Load all commands from a folder
+bot.handler.commands("./commands");
+
+// Load all custom functions from a folder
+bot.handler.functions("./functions");
+
+// Load default database variables from a JSON file
+bot.handler.variables("./variables.json");</code></pre>
+
+                <h2>Creating a Command File</h2>
+                <p>Inside your <code>commands/</code> folder, create files that export arrays or objects. You can define advanced routing properties such as <code>type</code>, <code>nonprefix</code>, and <code>hide</code>.</p>
+                
+                <h3>Handler Types (<code>type</code> parameter)</h3>
+                <ul>
+                    <li><code>type: "slash"</code> - Registers as a Slash Command.</li>
+                    <li><code>type: "interaction"</code> - Registers as an Interaction Listener (buttons/selects).</li>
+                    <li><code>type: "alwaysexecute"</code> - Executes on every single message sent in the server.</li>
+                    <li><code>type: "loop"</code> - Executes on an interval (requires <code>every: 5000</code> parameter).</li>
+                    <li><em>Default: standard text command.</em></li>
+                </ul>
+
+                <h3>Command Properties</h3>
+                <ul>
+                    <li><code>nonprefix: true</code> - Triggers when a user types the command name without the bot's prefix.</li>
+                    <li><code>hide: true</code> - Allows you to filter out secret commands in your custom help menus.</li>
+                </ul>
+
+                <pre><code class="language-javascript">module.exports = [{
+    name: "help",
+    aliases: ["h"],
+    type: "default",
+    nonprefix: true, // User can just type "help"
+    hide: false,
+    code: (ctx) => {
+        ctx.send("Help menu!");
+    }
+}];</code></pre>
+            </div>
+
+            <!-- DATABASE -->
+            <div id="page-database" class="doc-page" style="display:none">
+                <h1>💾 External Database Integration</h1>
+                <p>7945cord uses a high-performance local JSON database by default. However, for large-scale bots, you can easily integrate <strong>MongoDB, MySQL, or SQLite</strong>.</p>
+
+                <h2>Connecting Your Database</h2>
+                <p>Pass an object containing <code>getVariables</code> and <code>saveVariables</code> methods to <code>connectDatabase()</code>.</p>
+
+                <pre><code class="language-javascript">const { Client } = require('7945cord');
+const bot = new Client({ token: "..." });
+
+bot.connectDatabase({
+    // Called when the bot starts to load data into memory
+    getVariables: async () => {
+        // Example: return await myMongoDb.collection('vars').find().toArray();
+        return { my_global_var: 10 };
+    },
+    
+    // Called whenever %set is used
+    saveVariables: async (variablesObject) => {
+        // Example: await myMongoDb.collection('vars').updateOne({}, { $set: variablesObject });
+        console.log("Saved to external DB:", variablesObject);
+    }
+});
+
+bot.start();</code></pre>
+                <div class="info-box">
+                    <strong>Powerful Abstraction</strong>
+                    You only need to provide the read and write logic. The framework automatically handles memory synchronization and the internal behavior of <code>%set.ServerVar</code>.
+                </div>
+            </div>
+
+            <!-- CONTEXT -->
+            <div id="page-context-overview" class="doc-page" style="display:none">
+                <h1>Context (ctx) API</h1>
+                <p>The <code>ctx</code> object is passed to every command execution. It contains all event metadata and provides methods to send responses.</p>
+                
+                <h2>Properties</h2>
+                <table>
+                    <thead><tr><th>Property</th><th>Type</th><th>Description</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>ctx.client</code></td><td>Client</td><td>The main bot instance.</td></tr>
+                        <tr><td><code>ctx.author</code></td><td>Object</td><td>User data (id, username, avatar, global_name).</td></tr>
+                        <tr><td><code>ctx.member</code></td><td>Object</td><td>Guild member data (roles, permissions).</td></tr>
+                        <tr><td><code>ctx.guild</code></td><td>String</td><td>The Guild ID where the event occurred.</td></tr>
+                        <tr><td><code>ctx.channel_id</code></td><td>String</td><td>The Channel ID.</td></tr>
+                        <tr><td><code>ctx.args</code></td><td>Array</td><td>Array of arguments passed to a text command.</td></tr>
+                    </tbody>
+                </table>
+
+                <h2>Methods</h2>
+                <p>All response methods can be chained and must terminate with <code>.send()</code>.</p>
+                <table>
+                    <thead><tr><th>Method</th><th>Description</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>ctx.send(content)</code></td><td>Sends the constructed message to the channel.</td></tr>
+                        <tr><td><code>ctx.embed(options)</code></td><td>Appends an embed to the current response payload.</td></tr>
+                        <tr><td><code>ctx.button(options)</code></td><td>Appends an interactive button.</td></tr>
+                        <tr><td><code>ctx.select(options)</code></td><td>Appends a dropdown select menu.</td></tr>
+                        <tr><td><code>ctx.container(...)</code></td><td>Groups multiple components into an Action Row.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- COMPONENTS -->
+            <div id="page-components" class="doc-page" style="display:none">
+                <h1>🎨 UI Components</h1>
+                <p>Create rich, interactive user interfaces directly using the `ctx` object methods.</p>
+
+                <h2>Embeds</h2>
+                <pre><code class="language-javascript">ctx.embed({
+    title: "System Report",
+    description: "All systems operational.",
+    color: 0x5865F2, // Hex color code
+    image: { url: "https://..." },
+    thumbnail: { url: "https://..." }
+}).send();</code></pre>
+                <div class="placeholder-image">[Image Placeholder: Example of a Rich Embed]</div>
+
+                <h2>Buttons</h2>
+                <p>Buttons allow users to interact with your bot. They trigger the <code>interactionCreate</code> event.</p>
+                <pre><code class="language-javascript">ctx.button({
+    label: "Accept",
+    style: 3, // 1:Primary, 2:Secondary, 3:Success, 4:Danger
+    custom_id: "btn_accept"
+}).button({
+    label: "Decline",
+    style: 4,
+    custom_id: "btn_reject"
+}).send("Please select an action:");</code></pre>
+                <div class="placeholder-image">[Image Placeholder: Green and Red buttons side by side]</div>
+
+                <h2>Containers (Components V2)</h2>
+                <p>Containers are part of Discord's advanced Components V2 system. They act as "message wrappers" that hold text, images, and interactions (like buttons) <strong>inside</strong> a cohesive card, rather than dangling components underneath an embed.</p>
+                <p>By using this syntax, the framework automatically uses Discord's V2 API (<code>flags: 32768</code>, <code>type: 17</code>).</p>
+                
+                <p><strong>Note:</strong> Inside a container row, only the <code>text</code> parameter is mandatory. You can optionally include <code>separator: true</code> to inject a visual divider (Type 14 Component) between rows.</p>
+                <pre><code class="language-javascript">ctx.container({
+    text: "This is the first section of the container.",
+    thumbnail: "https://...",
+    image: "https://...",
+    interaction: [ // You can provide an array of multiple interactions!
+        ctx.client.createButton({ label: "Accept", custom_id: "yes", style: 3 }),
+        ctx.client.createButton({ label: "Decline", custom_id: "no", style: 4 })
+    ],
+    color: "#5865F2",
+    separator: true // Adds a horizontal divider below this section
+}, {
+    text: "This is the second section.",
+    interaction: ctx.client.createSelectMenu(...)
+}).send();</code></pre>
+                <div class="placeholder-image">[Image Placeholder: A cohesive V2 container holding text and buttons]</div>
+
+                <h2>Select Menus</h2>
+                <pre><code class="language-javascript">ctx.select({
+    custom_id: "role_select",
+    placeholder: "Choose a role...",
+    options: [
+        { label: "Developer", value: "dev", description: "Software dev" },
+        { label: "Designer", value: "design" }
+    ]
+}).send();</code></pre>
+                <div class="placeholder-image">[Image Placeholder: Interactive dropdown menu]</div>
+            </div>
+
+            <!-- GET PAGES -->
+            <div id="page-get-msg" class="doc-page" style="display:none">
+                <h1>%get.msg</h1>
+                <p>Retrieves arguments from the user's message.</p>
+                <h3>Syntax</h3>
+                <pre><code class="language-javascript">%get.msg(index?)</code></pre>
+                <h3>Examples</h3>
+                <ul>
+                    <li><code>%get.msg</code> - Returns the entire message string.</li>
+                    <li><code>%get.msg(1)</code> - Returns the first word after the command.</li>
+                </ul>
+                <pre><code class="language-javascript">bot.command({ name: "say", code: "You said: %get.msg" });</code></pre>
+            </div>
+
+            <div id="page-get-author" class="doc-page" style="display:none">
+                <h1>%get.author</h1>
+                <p>Retrieves the username of the user who executed the command.</p>
+                <pre><code class="language-javascript">%get.author</code></pre>
+            </div>
+
+            <div id="page-get-authorid" class="doc-page" style="display:none">
+                <h1>%get.authorid</h1>
+                <p>Retrieves the Discord ID of the user who executed the command.</p>
+                <pre><code class="language-javascript">%get.authorid</code></pre>
+            </div>
+
+            <div id="page-get-guildid" class="doc-page" style="display:none">
+                <h1>%get.guildid</h1>
+                <p>Retrieves the ID of the server where the command was executed.</p>
+                <pre><code class="language-javascript">%get.guildid</code></pre>
+            </div>
+
+            <div id="page-get-channelid" class="doc-page" style="display:none">
+                <h1>%get.channelid</h1>
+                <p>Retrieves the ID of the channel where the command was executed.</p>
+                <pre><code class="language-javascript">%get.channelid</code></pre>
+            </div>
+
+            <div id="page-get-clientid" class="doc-page" style="display:none">
+                <h1>%get.clientid</h1>
+                <p>Retrieves the bot's own Discord ID.</p>
+                <pre><code class="language-javascript">%get.clientid</code></pre>
+            </div>
+
+            <div id="page-get-uservar" class="doc-page" style="display:none">
+                <h1>%get.UserVar</h1>
+                <p>Retrieves a variable stored specifically for a user in the database.</p>
+                <h3>Syntax</h3>
+                <pre><code class="language-javascript">%get.UserVar(variableName, userID?)</code></pre>
+                <p>If <code>userID</code> is omitted, defaults to the author's ID.</p>
+                <pre><code class="language-javascript">bot.command({ name: "bal", code: "Balance: $%get.UserVar(money)" });</code></pre>
+            </div>
+
+            <div id="page-get-servervar" class="doc-page" style="display:none">
+                <h1>%get.ServerVar</h1>
+                <p>Retrieves a variable stored specifically for a server (guild).</p>
+                <h3>Syntax</h3>
+                <pre><code class="language-javascript">%get.ServerVar(variableName, guildID?)</code></pre>
+                <p>If <code>guildID</code> is omitted, defaults to the current guild's ID.</p>
+            </div>
+
+            <div id="page-get-tempvar" class="doc-page" style="display:none">
+                <h1>%get.tempVar</h1>
+                <p>Retrieves a temporary variable from RAM. These reset on bot restart.</p>
+                <pre><code class="language-javascript">%get.tempVar(variableName)</code></pre>
+            </div>
+
+            <!-- SET PAGES -->
+            <div id="page-set-var" class="doc-page" style="display:none">
+                <h1>%set.var</h1>
+                <p>Sets a global database variable. <strong>Silent execution</strong> (returns no text).</p>
+                <h3>Syntax</h3>
+                <pre><code class="language-javascript">%set.var(variableName, value)</code></pre>
+            </div>
+
+            <div id="page-set-uservar" class="doc-page" style="display:none">
+                <h1>%set.UserVar</h1>
+                <p>Sets a variable tied to a specific user. <strong>Silent execution</strong>.</p>
+                <h3>Syntax</h3>
+                <pre><code class="language-javascript">%set.UserVar(variableName, value, userID?)</code></pre>
+                <p>Defaults to the author's ID if omitted.</p>
+            </div>
+
+            <div id="page-set-servervar" class="doc-page" style="display:none">
+                <h1>%set.ServerVar</h1>
+                <p>Sets a variable tied to a specific server. <strong>Silent execution</strong>.</p>
+                <h3>Syntax</h3>
+                <pre><code class="language-javascript">%set.ServerVar(variableName, value, guildID?)</code></pre>
+            </div>
+
+            <div id="page-set-tempvar" class="doc-page" style="display:none">
+                <h1>%set.tempVar</h1>
+                <p>Sets a non-persistent variable in RAM. <strong>Silent execution</strong>.</p>
+                <pre><code class="language-javascript">%set.tempVar(variableName, value)</code></pre>
+            </div>
+
+            <!-- FUNC PAGES -->
+            <div id="page-func-ping" class="doc-page" style="display:none">
+                <h1>%func.ping</h1>
+                <p>Measures the bot's latency.</p>
+                <pre><code class="language-javascript">%func.ping(type?)</code></pre>
+                <p><code>type</code> can be <code>ws</code> (WebSocket latency) or <code>message</code> (Message creation latency).</p>
+            </div>
+
+            <div id="page-func-uptime" class="doc-page" style="display:none">
+                <h1>%func.uptime</h1>
+                <p>Returns how long the bot has been online (e.g., 2h 15m).</p>
+                <pre><code class="language-javascript">%func.uptime()</code></pre>
+            </div>
+
+            <div id="page-func-ram" class="doc-page" style="display:none">
+                <h1>%func.ram</h1>
+                <p>Returns the current RSS memory usage in MB.</p>
+                <pre><code class="language-javascript">%func.ram()</code></pre>
+            </div>
+
+            <div id="page-func-cpu" class="doc-page" style="display:none">
+                <h1>%func.cpu</h1>
+                <p>Returns the current CPU load percentage.</p>
+                <pre><code class="language-javascript">%func.cpu()</code></pre>
+            </div>
+
+            <div id="page-func-timestamp" class="doc-page" style="display:none">
+                <h1>%func.timestamp</h1>
+                <p>Returns the current Unix epoch timestamp in seconds.</p>
+                <pre><code class="language-javascript">%func.timestamp()</code></pre>
+            </div>
+
+            <div id="page-func-date" class="doc-page" style="display:none">
+                <h1>%func.date</h1>
+                <p>Formats the current date and time.</p>
+                <pre><code class="language-javascript">%func.date(format?)</code></pre>
+                <p>Format defaults to <code>DD/MM/YYYY HH:mm:ss</code>. You can use <code>YYYY, MM, DD, HH, mm, ss</code>.</p>
+            </div>
+
+            <div id="page-func-log" class="doc-page" style="display:none">
+                <h1>%func.log</h1>
+                <p>Prints a message to the Node.js console. Silent execution.</p>
+                <pre><code class="language-javascript">%func.log(message)</code></pre>
+            </div>
+
+            <div id="page-func-name" class="doc-page" style="display:none">
+                <h1>%func.name</h1>
+                <p>Retrieves the standard username of a user.</p>
+                <pre><code class="language-javascript">%func.name(userID?)</code></pre>
+            </div>
+
+            <div id="page-func-displayname" class="doc-page" style="display:none">
+                <h1>%func.displayname</h1>
+                <p>Retrieves the global display name or server nickname of a user.</p>
+                <pre><code class="language-javascript">%func.displayname(userID?)</code></pre>
+            </div>
+
+            <div id="page-func-avatar" class="doc-page" style="display:none">
+                <h1>%func.avatar</h1>
+                <p>Retrieves the CDN link for a user's avatar (GIF or PNG).</p>
+                <pre><code class="language-javascript">%func.avatar(userID?)</code></pre>
+            </div>
+
+            <div id="page-func-guildowner" class="doc-page" style="display:none">
+                <h1>%func.guildowner</h1>
+                <p>Retrieves the ID of the server owner.</p>
+                <pre><code class="language-javascript">%func.guildowner(guildID?)</code></pre>
+            </div>
+
+            <div id="page-func-ownerid" class="doc-page" style="display:none">
+                <h1>%func.getclientownerID</h1>
+                <p>Retrieves the ID of the bot application owner from Discord's API.</p>
+                <pre><code class="language-javascript">%func.getclientownerID()</code></pre>
+            </div>
+
+            <div id="page-func-eval" class="doc-page" style="display:none">
+                <h1>%func.eval</h1>
+                <p>Developer tag. Executes raw JavaScript code within the context of the bot. Only usable by the bot owner or whitelisted IDs.</p>
+                <pre><code class="language-javascript">%func.eval(code)</code></pre>
+            </div>
+
+            <div id="page-func-exec" class="doc-page" style="display:none">
+                <h1>%func.exec</h1>
+                <p>Developer tag. Executes bash terminal commands on the host machine. Only usable by the bot owner.</p>
+                <pre><code class="language-javascript">%func.exec(command)</code></pre>
+            </div>
+
+            <!-- GUARDS -->
+            <div id="page-func-onlyforids" class="doc-page" style="display:none">
+                <h1>%func.onlyforIDs</h1>
+                <p><strong>Guard:</strong> Halts execution and throws an error if the user is not in the allowed IDs list.</p>
+                <pre><code class="language-javascript">%func.onlyforIDs(id1, id2, ..., errorMessage)</code></pre>
+            </div>
+
+            <div id="page-func-onlyperms" class="doc-page" style="display:none">
+                <h1>%func.onlyperms</h1>
+                <p><strong>Guard:</strong> Halts execution if the user does not have the specified Discord permissions.</p>
+                <pre><code class="language-javascript">%func.onlyperms(KICK_MEMBERS, BAN_MEMBERS, errorMessage)</code></pre>
+            </div>
+
+            <div id="page-func-onlyclientperms" class="doc-page" style="display:none">
+                <h1>%func.onlyclientperms</h1>
+                <p><strong>Guard:</strong> Halts execution if the <em>bot itself</em> does not have the specified Discord permissions.</p>
+                <pre><code class="language-javascript">%func.onlyclientperms(MANAGE_ROLES, errorMessage)</code></pre>
+            </div>
+
+            <!-- ECOSYSTEM -->
+            <div id="page-dashboard" class="doc-page" style="display:none">
+                <h1>🌐 Building a User Dashboard</h1>
+                <p>7945cord provides raw access to internal methods, allowing you to build user-facing dashboards (like ProBot or MEE6) where users log in via OAuth2 to manage their servers.</p>
+                
+                <h2>Implementation Strategy</h2>
+                <ol>
+                    <li><strong>OAuth2 Login:</strong> Use Discord's OAuth2 to authenticate the web user.</li>
+                    <li><strong>Server Sync:</strong> Match the user's servers against <code>bot.guildCount()</code> or check if the bot is in them.</li>
+                    <li><strong>Fetching Data:</strong> Use <code>bot.getChannels(guildID)</code> to populate dropdowns on your web panel.</li>
+                    <li><strong>Saving Settings:</strong> Send POST requests from your panel to a backend, which then triggers <code>bot.setVar("setting", value, guildID)</code>.</li>
+                </ol>
+                <div class="info-box">
+                    <strong>Security Warning</strong>
+                    Never expose your bot token to the frontend. Always route dashboard actions through a secure backend (e.g., Express.js) that runs alongside your bot.
+                </div>
+            </div>
+
+            <div id="page-voice" class="doc-page" style="display:none">
+                <h1>🔊 Voice API</h1>
+                <p>7945cord natively supports connecting to Discord Voice channels via Gateway Opcode 4.</p>
+                <pre><code class="language-javascript">bot.command({
+    name: "join",
+    code: (ctx) => {
+        // You must manually resolve the channel ID the user is in
+        const channelId = "YOUR_VOICE_CHANNEL_ID";
+        bot.joinVoiceChannel(ctx.guild, channelId);
+        ctx.send("Connected to voice!");
+    }
+});</code></pre>
+            </div>
+
+            <!-- SCRIPT TAG TO BE APPENDED -->
+        </div>
+    </main>
+
+    <script>
+        const links = document.querySelectorAll('.sidebar a');
+        const pages = document.querySelectorAll('.doc-page');
+        const groups = document.querySelectorAll('.group-title');
+
+        // Accordion logic
+        groups.forEach(group => {
+            group.addEventListener('click', () => {
+                const parent = group.parentElement;
+                parent.classList.toggle('collapsed');
+            });
+        });
+
+        function showPage(pageId) {
+            pages.forEach(p => p.style.display = 'none');
+            const target = document.getElementById(`page-${pageId}`);
+            if (target) {
+                target.style.display = 'block';
+                target.querySelectorAll('pre code').forEach(block => {
+                    if(!block.classList.contains('hljs')) hljs.highlightElement(block);
+                });
+                links.forEach(l => {
+                    l.classList.remove('active');
+                    if(l.getAttribute('href') === '#' + pageId) {
+                        l.classList.add('active');
+                        // Open parent folder
+                        const parentGroup = l.closest('.menu-group');
+                        if (parentGroup && parentGroup.classList.contains('collapsed')) {
+                            parentGroup.classList.remove('collapsed');
+                        }
+                    }
+                });
+                document.querySelector('.content-area').scrollTop = 0;
+            }
+        }
+
+        window.addEventListener('hashchange', () => {
+            const id = window.location.hash.substring(1) || 'welcome';
+            showPage(id);
+        });
+
+        document.getElementById('search-input').addEventListener('input', (e) => {
+            const q = e.target.value.toLowerCase();
+            links.forEach(l => {
+                const group = l.closest('.menu-group');
+                const match = l.innerText.toLowerCase().includes(q);
+                l.style.display = match ? 'block' : 'none';
+                
+                if (group) {
+                    const hasVisibleLinks = Array.from(group.querySelectorAll('.group-links a')).some(a => a.style.display === 'block');
+                    group.style.display = hasVisibleLinks ? 'block' : 'none';
+                    if (q !== "" && hasVisibleLinks) {
+                        group.classList.remove('collapsed');
+                    }
+                }
+            });
+        });
+
+        showPage(window.location.hash.substring(1) || 'welcome');
+    </script>
+</body>
+</html>
